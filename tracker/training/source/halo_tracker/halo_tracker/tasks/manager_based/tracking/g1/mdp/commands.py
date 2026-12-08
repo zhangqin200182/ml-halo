@@ -536,6 +536,13 @@ class MotionCommand(CommandTerm):
             rand_motion = torch.randint(0, self.motion.num_motions, (len(env_ids),), device=self.device)
             self.time_steps[env_ids] = self.motion.motion_start_indices[rand_motion]
 
+        if self.cfg.start_at_frame_zero:
+            motion_ids = self.motion.get_motion_id(self.time_steps[env_ids])
+            self.time_steps[env_ids] = self.motion.motion_start_indices[motion_ids]
+        self._reset_reference_state(env_ids)
+
+    def _reset_reference_state(self, env_ids: Sequence[int]):
+        """Initialize the body from an already selected reference; never resample it."""
         # Freeze at t=0: with some probability, keep time_steps at motion start and freeze advancement
         self._frozen[env_ids] = False
         if self.cfg.freeze_at_t0_prob > 0.0:
@@ -677,6 +684,8 @@ class MotionCommandCfg(CommandTermCfg):
     use_adaptive_sampling: bool = False
     freeze_at_t0_prob: float = 0.0
     """Probability that a resample landing on a clip's first frame holds the reference there (no advance)."""
+    start_at_frame_zero: bool = False
+    """Evaluation option: start each selected motion at frame zero without freezing it."""
 
     anchor_visualizer_cfg: VisualizationMarkersCfg = FRAME_MARKER_CFG.replace(prim_path="/Visuals/Command/pose")
     anchor_visualizer_cfg.markers["frame"].scale = (0.2, 0.2, 0.2)
@@ -1089,10 +1098,11 @@ class MotionCommandObjectTerrain(MotionCommand):
         )
         window = (lengths - effective_skip).float().clamp(min=1.0)
         offsets = (torch.rand(len(motion_ids), device=self.device) * window).long()
-        self.time_steps[env_ids_t] = starts + effective_skip + offsets
+        self.time_steps[env_ids_t] = starts if self.cfg.start_at_frame_zero else starts + effective_skip + offsets
 
-        # The parent resets the robot to the reference at these start frames.
-        super()._resample_command(env_ids)
+        # Preserve scene-compatible motion IDs and sampled start frames. Calling
+        # the parent's resampler here would replace both with a second draw.
+        self._reset_reference_state(env_ids)
 
         # Determine which object type each env now needs.
         needed = self.motion.motion_object_type_ids[motion_ids]

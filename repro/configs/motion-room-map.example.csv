@@ -1,0 +1,4 @@
+episode_index,source_motion_id,scene_id
+10000,motion_10000,room_train_01
+11000,motion_11000,room_dev_01
+12000,motion_12000,room_test_01

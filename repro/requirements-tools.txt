@@ -1,0 +1,2 @@
+# CPU-only data auditing and tests. No PyTorch/Isaac installation.
+numpy>=1.24

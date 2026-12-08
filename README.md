@@ -13,6 +13,13 @@ deployment from the HALO paper.
 
 ![HALO teaser: a Unitree G1 crawling under tables, sitting on a sofa, walking through rooms and pushing boxes in real homes](docs/assets/teaser.webp)
 
+## Reproduction project (NPU + NVIDIA GPU)
+
+See [repro/README.md](repro/README.md) for the Chinese step-by-step sit-task
+reproduction guide, environment checks, command launcher, data isolation and
+video-backed evaluation workflow. This branch adds an experimental NPU path;
+accelerator training and historical result reproduction still require validation.
+
 ## Repository layout
 
 | Folder | What it is | Docs |

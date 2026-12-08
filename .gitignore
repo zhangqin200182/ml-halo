@@ -34,3 +34,8 @@ eval_closedloop_sim_multi_output/
 
 # MuJoCo error log (written to the working directory)
 **/MUJOCO_LOG.TXT
+
+# Private reproduction settings and local test artifacts
+/repro/configs/local*.json
+/repro/.artifacts/
+/repro/.venv/

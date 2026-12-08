@@ -54,6 +54,7 @@ parser.add_argument(
          "per-motion teachers / critics from it before the checkpoint loads.",
 )
 parser.add_argument("--real-time", action="store_true", default=False, help="Run in real-time, if possible.")
+parser.add_argument("--start_at_frame_zero", action="store_true", help="Replay each selected reference from frame zero without freezing it.")
 parser.add_argument(
     "--export_only", action="store_true", default=False,
     help="Export the policy (JIT + ONNX) and exit without stepping the sim (no rendering needed).",
@@ -118,6 +119,9 @@ def main():
     )
     agent_cfg: RslRlOnPolicyRunnerCfg = cli_args.parse_rsl_rl_cfg(args_cli.task, args_cli)
     cli_args.apply_motion_data_args(env_cfg, args_cli)
+    if args_cli.start_at_frame_zero:
+        env_cfg.commands.motion.start_at_frame_zero = True
+        env_cfg.commands.motion.freeze_at_t0_prob = 0.0
     env_cfg.seed = agent_cfg.seed
     if args_cli.device is not None:
         agent_cfg.device = args_cli.device

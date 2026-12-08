@@ -1,0 +1,16 @@
+{
+  "source_repo": "https://github.com/Xxc33128/embodied-ai",
+  "source_commit": "3b37ec32e97c0ee51f004c77dd5f54a896a6ddc5",
+  "snapshot": "2026-12-04 07:32 Asia/Shanghai",
+  "evidence": "archived execution summaries; remote raw artifacts not revalidated",
+  "files": [
+    {
+      "path": "weeks/2026_1116-1122_HALO复现归因与首条合格/2026-11-20-HALO复现归因与首条合格总结.md",
+      "sha256": "6d75334537df4cc5281f66631228a2522631e7b3339cacb532513c23743d2381"
+    },
+    {
+      "path": "weeks/2026_1130-1206_HALO四周包收口与VLA转向/2026-11-30-1204-HALO四周包收口与VLA转向进展.md",
+      "sha256": "27d5b9fbbe6fd46bcf8f9d9c5dcfe4f26141ce33709e94e0511f60335b5bb27f"
+    }
+  ]
+}
